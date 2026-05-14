@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dekoder Systemów Liczbowych</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <style>
+        body {background-color: #f0f2f5;}
+        .box {border-top: 10px solid #485fc7; border-radius: 15px !important;}
+    </style>
+</head>
+<body>
+    <section class="section">
+        <div class="container" style="max-width: 600px;">
+            <div class="box">
+                <h1 class="title has-text-centered has-text-link">Dekoder Systemow Liczbowych</h1>
+                <p class="subtitle is-6 has-text-centered">Projekt wykonany przez <strong>Oliwie</strong></p>
+
+                <form method="GET" action="/">
+                    <div class="field">
+                        <label class="label">Wpisz liczbę:</label>
+                        <div class="control">
+                            <input class="input is-link" type="text" name="liczba" value="{{ liczba }}" placeholder="np. 1010 lub FF" required>
+                        </div>
+                    </div>
+
+                    <div class="columns">
+                        <div class="column">
+                            <label class="label">Z systemu:</label>
+                            <div class="select is-fullwidth is-info">
+                                <select name="system_z">
+                                    <option value="2" {% if system_z == '2' %}selected{% endif %}>Binarny (2)</option>
+                                    <option value="10" {% if system_z == '10' %}selected{% endif %}>Dziesiętny (10)</option>
+                                    <option value="16" {% if system_z == '16' %}selected{% endif %}>Szesnastkowy (16)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <label class="label">Na system:</label>
+                            <div class="select is-fullwidth is-info">
+                                <select name="system_na">
+                                    <option value="2" {% if system_na == '2' %}selected{% endif %}>Binarny (2)</option>
+                                    <option value="10" {% if system_na == '10' %}selected{% endif %}>Dziesiętny (10)</option>
+                                    <option value="16" {% if system_na == '16' %}selected{% endif %}>Szesnastkowy (16)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="button is-link is-fullwidth is_medium">Przelicz</button>
+                </form>
+
+                <hr>
+
+                {% if blad %}
+                    <div class="notification is-danger">
+                        <button class="delete"></button>
+                        {{ blad }}
+                    </div>
+                {% endif %}
+
+                {% if wynik %}
+                    <div class="notification is-success has-text-centered">
+                        <p class="is-size-4">Wynik konwersji:</p>
+                        <p class="is-size-2"><strong>{{ wynik }}</strong></p>
+                        <p class="is-size-7 mt-3">💡 Tip: System {{ system_na }}-kowy używa {{ system_na }} różnych znaków.</p>
+                        <a href="/" class="button is-small is-light mt-3">Wyczyść i licz od nowa</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</body>
+</html>
